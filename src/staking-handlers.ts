@@ -1,6 +1,7 @@
+import { indexer } from "envio";
 // Staking event handlers for Floor Markets DeFi Platform
 
-import type { handlerContext } from 'generated'
+import type { EvmOnEventContext } from 'envio'
 import { decodeAbiParameters, parseAbiParameters } from 'viem'
 
 import type {
@@ -29,7 +30,8 @@ const STAKING_CONFIG_PARAMS = parseAbiParameters('uint256')
 // ModuleInitialized - Create/update StakingManager
 // ============================================================
 
-StakingManager.ModuleInitialized.handler(
+indexer.onEvent(
+  { contract: "StakingManager", event: "ModuleInitialized" },
   handlerErrorWrapper(async ({ event, context }) => {
     const stakingManagerId = normalizeAddress(event.srcAddress)
     const floorAddress = normalizeAddress(event.params.floor)
@@ -75,7 +77,8 @@ StakingManager.ModuleInitialized.handler(
 // StrategyAdded - Create Strategy entity
 // ============================================================
 
-StakingManager.StrategyAdded.handler(
+indexer.onEvent(
+  { contract: "StakingManager", event: "StrategyAdded" },
   handlerErrorWrapper(async ({ event, context }) => {
     const stakingManagerId = normalizeAddress(event.srcAddress)
     const strategyAddress = normalizeAddress(event.params.strategy_)
@@ -126,7 +129,8 @@ StakingManager.StrategyAdded.handler(
 // StrategyRemoved - Update Strategy entity
 // ============================================================
 
-StakingManager.StrategyRemoved.handler(
+indexer.onEvent(
+  { contract: "StakingManager", event: "StrategyRemoved" },
   handlerErrorWrapper(async ({ event, context }) => {
     const stakingManagerId = normalizeAddress(event.srcAddress)
     const strategyAddress = normalizeAddress(event.params.strategy_)
@@ -163,7 +167,8 @@ StakingManager.StrategyRemoved.handler(
 // PerformanceFeeUpdated - Update StakingManager fee
 // ============================================================
 
-StakingManager.PerformanceFeeUpdated.handler(
+indexer.onEvent(
+  { contract: "StakingManager", event: "PerformanceFeeUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const stakingManagerId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)
@@ -199,7 +204,8 @@ StakingManager.PerformanceFeeUpdated.handler(
 // Staked - Create/update StakePosition and StakingActivity
 // ============================================================
 
-StakingManager.Staked.handler(
+indexer.onEvent(
+  { contract: "StakingManager", event: "Staked" },
   handlerErrorWrapper(async ({ event, context }) => {
     const stakingManagerId = normalizeAddress(event.srcAddress)
     const userAddress = normalizeAddress(event.params.user_)
@@ -337,7 +343,8 @@ StakingManager.Staked.handler(
 // YieldHarvested - Update position and create activity
 // ============================================================
 
-StakingManager.YieldHarvested.handler(
+indexer.onEvent(
+  { contract: "StakingManager", event: "YieldHarvested" },
   handlerErrorWrapper(async ({ event, context }) => {
     const stakingManagerId = normalizeAddress(event.srcAddress)
     const userAddress = normalizeAddress(event.params.user_)
@@ -457,7 +464,8 @@ StakingManager.YieldHarvested.handler(
 // FundsWithdrawn - Update position status and create activity
 // ============================================================
 
-StakingManager.FundsWithdrawn.handler(
+indexer.onEvent(
+  { contract: "StakingManager", event: "FundsWithdrawn" },
   handlerErrorWrapper(async ({ event, context }) => {
     const stakingManagerId = normalizeAddress(event.srcAddress)
     const userAddress = normalizeAddress(event.params.user_)
@@ -592,7 +600,8 @@ StakingManager.FundsWithdrawn.handler(
 // Rebalanced - Update position collateral and create activity
 // ============================================================
 
-StakingManager.Rebalanced.handler(
+indexer.onEvent(
+  { contract: "StakingManager", event: "Rebalanced" },
   handlerErrorWrapper(async ({ event, context }) => {
     const stakingManagerId = normalizeAddress(event.srcAddress)
     const userAddress = normalizeAddress(event.params.user_)
@@ -688,7 +697,8 @@ StakingManager.Rebalanced.handler(
 // LastFloorPriceUpdated - Update floor price on StakePosition
 // ============================================================
 
-StakingManager.LastFloorPriceUpdated.handler(
+indexer.onEvent(
+  { contract: "StakingManager", event: "LastFloorPriceUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const stakingManagerId = normalizeAddress(event.srcAddress)
     const userAddress = normalizeAddress(event.params.user_)
@@ -746,7 +756,7 @@ type StakingContext = {
 }
 
 async function loadStakingContext(
-  context: handlerContext,
+  context: EvmOnEventContext,
   stakingManagerId: string
 ): Promise<StakingContext | null> {
   const manager = await context.StakingManager.get(stakingManagerId)

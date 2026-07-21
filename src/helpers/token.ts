@@ -1,5 +1,5 @@
 import { createEffect, S } from 'envio'
-import type { handlerContext } from 'generated'
+import type { EvmOnEventContext } from 'envio'
 import type { Token_t } from 'generated/src/db/Entities.gen'
 import type { Abi } from 'viem'
 import { erc20Abi } from 'viem'
@@ -442,7 +442,7 @@ export const fetchReserveBalanceEffect = wrapEffect(
  * Uses Effect API for RPC calls with caching
  */
 export async function getOrCreateToken(
-  context: handlerContext,
+  context: EvmOnEventContext,
   chainId: number,
   address: string
 ): Promise<Token_t> {
@@ -561,7 +561,7 @@ export const fetchStrategyMetadataEffect = wrapEffect(
  * Uses Effect API for RPC calls with caching
  */
 export async function getStrategyMetadata(
-  context: handlerContext,
+  context: EvmOnEventContext,
   chainId: number,
   address: string
 ): Promise<{ name: string; symbol: string } | undefined> {

@@ -1,3 +1,4 @@
+import { indexer } from "envio";
 // Issuance token Transfer handler for Floor Markets DeFi Platform
 // On every ERC20 transfer of an issuance token, fetches the latest price
 // from the bonding curve via RPC and updates the Market entity.
@@ -13,7 +14,8 @@ import {
 } from './helpers'
 import { issuanceTokenToMarketId } from './issuance-token-registry'
 
-ERC20IssuanceToken.ContractURIUpdated.handler(
+indexer.onEvent(
+  { contract: "ERC20IssuanceToken", event: "ContractURIUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const tokenAddress = normalizeAddress(event.srcAddress)
     const token = await context.Token.get(tokenAddress)
@@ -39,7 +41,8 @@ ERC20IssuanceToken.ContractURIUpdated.handler(
   })
 )
 
-ERC20IssuanceToken.Transfer.handler(
+indexer.onEvent(
+  { contract: "ERC20IssuanceToken", event: "Transfer" },
   handlerErrorWrapper(async ({ event, context }) => {
     const issuanceTokenAddress = normalizeAddress(event.srcAddress)
 

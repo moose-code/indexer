@@ -1,3 +1,4 @@
+import { indexer } from "envio";
 // Market event handlers for Floor Markets DeFi Platform
 // Handles TokensBought, TokensSold, and collateral adjustment events
 
@@ -64,7 +65,8 @@ const priceHistoryCache = new Map<string, PriceHistoryEntry>()
  * @notice Event handler for TokensBought event
  * Creates Trade entity and updates Market with new supply and price
  */
-FloorMarket.TokensBought.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "TokensBought" },
   handlerErrorWrapper(async ({ event, context }) => {
     context.log.debug(
       `[TokensBought] Handler entry | block=${event.block.number} | logIndex=${event.logIndex} | tx=${event.transaction.hash}`
@@ -246,7 +248,8 @@ FloorMarket.TokensBought.handler(
  * @notice Event handler for TokensSold event
  * Creates Trade entity and updates Market with new supply and price
  */
-FloorMarket.TokensSold.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "TokensSold" },
   handlerErrorWrapper(async ({ event, context }) => {
     context.log.debug(
       `[TokensSold] Handler entry | block=${event.block.number} | logIndex=${event.logIndex} | tx=${event.transaction.hash}`
@@ -428,7 +431,8 @@ FloorMarket.TokensSold.handler(
  * @notice Event handler for VirtualCollateralAmountAdded event
  * Updates Market floorSupply
  */
-FloorMarket.VirtualCollateralAmountAdded.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "VirtualCollateralAmountAdded" },
   handlerErrorWrapper(async ({ event, context }) => {
     context.log.info(`[VirtualCollateralAmountAdded] Event received from ${event.srcAddress}`)
     const moduleAddress = normalizeAddress(event.srcAddress)
@@ -472,7 +476,8 @@ FloorMarket.VirtualCollateralAmountAdded.handler(
  * @notice Event handler for VirtualCollateralAmountSubtracted event
  * Updates Market floorSupply
  */
-FloorMarket.VirtualCollateralAmountSubtracted.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "VirtualCollateralAmountSubtracted" },
   handlerErrorWrapper(async ({ event, context }) => {
     context.log.info(`[VirtualCollateralAmountSubtracted] Event received from ${event.srcAddress}`)
     const moduleAddress = normalizeAddress(event.srcAddress)
@@ -512,7 +517,8 @@ FloorMarket.VirtualCollateralAmountSubtracted.handler(
   })
 )
 
-FloorMarket.CollateralDeposited.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "CollateralDeposited" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)
@@ -557,7 +563,8 @@ FloorMarket.CollateralDeposited.handler(
   })
 )
 
-FloorMarket.CollateralWithdrawn.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "CollateralWithdrawn" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)
@@ -602,7 +609,8 @@ FloorMarket.CollateralWithdrawn.handler(
   })
 )
 
-FloorMarket.FloorPriceUpdated.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "FloorPriceUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     context.log.info(`[FloorPriceUpdated] Event received from ${event.srcAddress}`)
     const moduleAddress = normalizeAddress(event.srcAddress)
@@ -658,7 +666,8 @@ FloorMarket.FloorPriceUpdated.handler(
   })
 )
 
-FloorMarket.FloorIncreased.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "FloorIncreased" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)
@@ -726,7 +735,8 @@ FloorMarket.FloorIncreased.handler(
   })
 )
 
-FloorMarket.FloorAdjustedToSupply.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "FloorAdjustedToSupply" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)
@@ -767,7 +777,8 @@ FloorMarket.FloorAdjustedToSupply.handler(
   })
 )
 
-FloorMarket.BuyingEnabled.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "BuyingEnabled" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)
@@ -796,7 +807,8 @@ FloorMarket.BuyingEnabled.handler(
   })
 )
 
-FloorMarket.BuyingDisabled.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "BuyingDisabled" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)
@@ -825,7 +837,8 @@ FloorMarket.BuyingDisabled.handler(
   })
 )
 
-FloorMarket.SellingEnabled.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "SellingEnabled" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)
@@ -854,7 +867,8 @@ FloorMarket.SellingEnabled.handler(
   })
 )
 
-FloorMarket.SellingDisabled.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "SellingDisabled" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)
@@ -883,7 +897,8 @@ FloorMarket.SellingDisabled.handler(
   })
 )
 
-FloorMarket.BuyFeeUpdated.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "BuyFeeUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)
@@ -916,7 +931,8 @@ FloorMarket.BuyFeeUpdated.handler(
   })
 )
 
-FloorMarket.SellFeeUpdated.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "SellFeeUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)
@@ -948,7 +964,8 @@ FloorMarket.SellFeeUpdated.handler(
   })
 )
 
-FloorMarket.VirtualCollateralSupplySet.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "VirtualCollateralSupplySet" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)
@@ -988,7 +1005,8 @@ FloorMarket.VirtualCollateralSupplySet.handler(
   })
 )
 
-FloorMarket.CollateralTokenSet.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "CollateralTokenSet" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)
@@ -1023,12 +1041,16 @@ FloorMarket.CollateralTokenSet.handler(
   })
 )
 
-FloorMarket.IssuanceTokenSet.contractRegister(({ event, context }) => {
+indexer.contractRegister(
+  { contract: "FloorMarket", event: "IssuanceTokenSet" },
+  async ({ event, context }) => {
   const issuanceTokenAddress = event.params.issuanceToken_ as `0x${string}`
-  context.addERC20IssuanceToken(issuanceTokenAddress)
-})
+  context.chain.ERC20IssuanceToken.add(issuanceTokenAddress)
+}
+)
 
-FloorMarket.IssuanceTokenSet.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "IssuanceTokenSet" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)
@@ -1067,7 +1089,8 @@ FloorMarket.IssuanceTokenSet.handler(
   })
 )
 
-FloorMarket.SegmentsSet.handler(
+indexer.onEvent(
+  { contract: "FloorMarket", event: "SegmentsSet" },
   handlerErrorWrapper(async ({ event, context }) => {
     const moduleAddress = normalizeAddress(event.srcAddress)
     const marketId = await resolveMarketIdFromModuleAddress(context, moduleAddress)

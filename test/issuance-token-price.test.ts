@@ -1,7 +1,8 @@
+import type { EvmOnEventContext } from "envio";
 /**
  * Tests for issuance token Transfer → price refresh flow.
  *
- * Strategy: build a minimal mock HandlerContext that intercepts
+ * Strategy: build a minimal mock EvmOnEventContext that intercepts
  * context.effect (the Envio Effect caller) so we can return fixture
  * pricing data without hitting RPC, then run the handler logic and
  * assert on Market mutations.

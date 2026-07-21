@@ -1,6 +1,6 @@
 import assert from 'assert'
 // TestHelpers MUST be imported first to initialize the Envio framework
-import { TestHelpers } from 'generated'
+import { TestHelpers } from 'envio'
 import type { Token_t } from 'generated/src/db/Entities.gen'
 import { encodeAbiParameters, getAddress, parseAbiParameters } from 'viem'
 

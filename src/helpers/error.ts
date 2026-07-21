@@ -1,8 +1,8 @@
-import type { eventLog, handlerContext } from 'generated'
+import type { eventLog, EvmOnEventContext } from 'envio'
 
 export const handlerErrorWrapper =
   <T>(
-    handler: ({ event, context }: { event: eventLog<T>; context: handlerContext }) => Promise<any>,
+    handler: ({ event, context }: { event: eventLog<T>; context: EvmOnEventContext }) => Promise<any>,
     options?: {
       onError?: ({
         error,
@@ -11,18 +11,18 @@ export const handlerErrorWrapper =
       }: {
         error: unknown
         event: eventLog<T>
-        context: handlerContext
+        context: EvmOnEventContext
       }) => void | Promise<void>
       onFinally?: ({
         event,
         context,
       }: {
         event: eventLog<T>
-        context: handlerContext
+        context: EvmOnEventContext
       }) => void | Promise<void>
     }
   ) =>
-  async ({ event, context }: { event: eventLog<T>; context: handlerContext }) => {
+  async ({ event, context }: { event: eventLog<T>; context: EvmOnEventContext }) => {
     try {
       return await handler({ event, context })
     } catch (error) {

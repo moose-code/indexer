@@ -1,6 +1,7 @@
+import { indexer } from "envio";
 // Credit facility event handlers for Floor Markets DeFi Platform
 
-import type { handlerContext } from 'generated'
+import type { EvmOnEventContext } from 'envio'
 
 import type { CreditFacilityContract_t, Market_t, Token_t } from '../generated/src/db/Entities.gen'
 import type { LoanStatus_t } from '../generated/src/db/Enums.gen'
@@ -24,7 +25,8 @@ type FacilityLtvEntry = {
 
 const facilityLtvHistory = new Map<string, FacilityLtvEntry>()
 
-CreditFacility.LoanCreated.handler(
+indexer.onEvent(
+  { contract: "CreditFacility", event: "LoanCreated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const facilityId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)
@@ -127,7 +129,8 @@ CreditFacility.LoanCreated.handler(
   })
 )
 
-CreditFacility.LoanRebalanced.handler(
+indexer.onEvent(
+  { contract: "CreditFacility", event: "LoanRebalanced" },
   handlerErrorWrapper(async ({ event, context }) => {
     const facilityId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)
@@ -224,7 +227,8 @@ CreditFacility.LoanRebalanced.handler(
   })
 )
 
-CreditFacility.LoanRepaid.handler(
+indexer.onEvent(
+  { contract: "CreditFacility", event: "LoanRepaid" },
   handlerErrorWrapper(async ({ event, context }) => {
     const facilityId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)
@@ -324,7 +328,8 @@ CreditFacility.LoanRepaid.handler(
   })
 )
 
-CreditFacility.LoanClosed.handler(
+indexer.onEvent(
+  { contract: "CreditFacility", event: "LoanClosed" },
   handlerErrorWrapper(async ({ event, context }) => {
     const facilityId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)
@@ -416,7 +421,8 @@ CreditFacility.LoanClosed.handler(
   })
 )
 
-CreditFacility.LoanToValueRatioUpdated.handler(
+indexer.onEvent(
+  { contract: "CreditFacility", event: "LoanToValueRatioUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const facilityId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)
@@ -453,7 +459,8 @@ CreditFacility.LoanToValueRatioUpdated.handler(
 // LoanRebalanced (released collateral delta), and LoanRepaid
 // (issuanceTokensUnlocked_ + remainingLockedTokens_).
 
-CreditFacility.LoanTransferred.handler(
+indexer.onEvent(
+  { contract: "CreditFacility", event: "LoanTransferred" },
   handlerErrorWrapper(async ({ event, context }) => {
     const facilityId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)
@@ -525,7 +532,8 @@ CreditFacility.LoanTransferred.handler(
   })
 )
 
-CreditFacility.LoansConsolidated.handler(
+indexer.onEvent(
+  { contract: "CreditFacility", event: "LoansConsolidated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const facilityId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)
@@ -595,7 +603,8 @@ CreditFacility.LoansConsolidated.handler(
   })
 )
 
-CreditFacility.BorrowingFeeRateUpdated.handler(
+indexer.onEvent(
+  { contract: "CreditFacility", event: "BorrowingFeeRateUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const facilityId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)
@@ -621,7 +630,8 @@ CreditFacility.BorrowingFeeRateUpdated.handler(
   })
 )
 
-CreditFacility.MaxLoopsUpdated.handler(
+indexer.onEvent(
+  { contract: "CreditFacility", event: "MaxLoopsUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const facilityId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)
@@ -647,7 +657,8 @@ CreditFacility.MaxLoopsUpdated.handler(
   })
 )
 
-CreditFacility.LoanToValueRatioLowered.handler(
+indexer.onEvent(
+  { contract: "CreditFacility", event: "LoanToValueRatioLowered" },
   handlerErrorWrapper(async ({ event, context }) => {
     const facilityId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)
@@ -675,7 +686,8 @@ CreditFacility.LoanToValueRatioLowered.handler(
   })
 )
 
-CreditFacility.DynamicFeeCalculatorUpdated.handler(
+indexer.onEvent(
+  { contract: "CreditFacility", event: "DynamicFeeCalculatorUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const facilityId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)
@@ -707,7 +719,7 @@ type FacilityContext = {
 }
 
 async function loadFacilityContext(
-  context: handlerContext,
+  context: EvmOnEventContext,
   facilityId: string
 ): Promise<FacilityContext | null> {
   const facility = await context.CreditFacilityContract.get(facilityId)
@@ -726,7 +738,7 @@ async function loadFacilityContext(
 }
 
 function recordLoanStatusHistory(
-  context: handlerContext,
+  context: EvmOnEventContext,
   params: {
     loanId: string
     status: LoanStatus_t
@@ -775,7 +787,7 @@ function updateFacilityLtvHistory(marketId: string, nextRatio: bigint): Facility
 }
 
 async function updateMarketMaxLtv(
-  context: handlerContext,
+  context: EvmOnEventContext,
   marketId: string,
   nextRatio: bigint,
   timestamp: bigint
@@ -794,7 +806,7 @@ async function updateMarketMaxLtv(
 }
 
 async function updateMarketFloorPriceViaFacility(
-  context: handlerContext,
+  context: EvmOnEventContext,
   marketId: string,
   nextFloorPriceRaw: bigint,
   reserveTokenDecimals: number,

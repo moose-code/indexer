@@ -1,4 +1,4 @@
-import type { handlerContext } from 'generated'
+import type { EvmOnEventContext } from 'envio'
 import type { Market_t, Token_t } from 'generated/src/db/Entities.gen'
 import type { MarketStatus_t } from 'generated/src/db/Enums.gen'
 
@@ -22,7 +22,7 @@ import { getOrCreateAccount } from './user'
  * @param chainId Chain ID for RPC calls
  */
 export async function getOrCreateMarket(
-  context: handlerContext,
+  context: EvmOnEventContext,
   chainId: number,
   marketId: string,
   timestamp: bigint,

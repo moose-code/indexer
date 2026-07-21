@@ -1,3 +1,4 @@
+import { indexer } from "envio";
 /**
  * @description Handlers for FloorRaiseTreasury_v1.
  *
@@ -49,7 +50,8 @@ async function getOrCreateFloorRaiseTreasury(
   return created
 }
 
-FloorRaiseTreasury.ModuleInitialized.handler(
+indexer.onEvent(
+  { contract: "FloorRaiseTreasury", event: "ModuleInitialized" },
   handlerErrorWrapper(async ({ event, context }) => {
     const id = normalizeAddress(event.srcAddress)
     const marketId = await getMarketIdForModule(context, id)
@@ -73,7 +75,8 @@ FloorRaiseTreasury.ModuleInitialized.handler(
   })
 )
 
-FloorRaiseTreasury.ThresholdUpdated.handler(
+indexer.onEvent(
+  { contract: "FloorRaiseTreasury", event: "ThresholdUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const id = normalizeAddress(event.srcAddress)
     const marketId = await getMarketIdForModule(context, id)
@@ -114,7 +117,8 @@ FloorRaiseTreasury.ThresholdUpdated.handler(
   })
 )
 
-FloorRaiseTreasury.FloorRaiseAttempted.handler(
+indexer.onEvent(
+  { contract: "FloorRaiseTreasury", event: "FloorRaiseAttempted" },
   handlerErrorWrapper(async ({ event, context }) => {
     const id = normalizeAddress(event.srcAddress)
     const marketId = await getMarketIdForModule(context, id)

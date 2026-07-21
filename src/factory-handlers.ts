@@ -1,3 +1,4 @@
+import { indexer } from "envio";
 // Factory event handlers for Floor Markets DeFi Platform
 // Discovers new BC (bonding curve) and CreditFacility contracts
 
@@ -20,19 +21,24 @@ import { issuanceTokenToMarketId } from './issuance-token-registry'
  * Fires BEFORE regular handlers to dynamically register the module factory
  * This tells Envio to start listening for events from the module factory
  */
-FloorFactory.FloorFactoryInitialized.contractRegister(async ({ event, context }) => {
+indexer.contractRegister(
+  { contract: "FloorFactory", event: "FloorFactoryInitialized" },
+  async ({ event, context }) => {
   const moduleFactoryAddress = event.params.moduleFactory_
   context.log.info(
     `[FloorFactoryInitialized] Registering module factory | moduleFactoryAddress=${moduleFactoryAddress}`
   )
-  context.addModuleFactory(moduleFactoryAddress)
-})
+  context.chain.ModuleFactory.add(moduleFactoryAddress)
+}
+)
 
 /**
  * @notice Regular event handler for FloorFactoryInitialized event
  * Populates GlobalRegistry with the floor factory, module factory, and trusted forwarder addresses
  */
-FloorFactory.FloorFactoryInitialized.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "FloorFactory", event: "FloorFactoryInitialized" },
+  async ({ event, context }) => {
   const moduleFactoryAddress = event.params.moduleFactory_
   const floorFactoryAddress = event.srcAddress as `0x${string}`
 
@@ -92,13 +98,16 @@ FloorFactory.FloorFactoryInitialized.handler(async ({ event, context }) => {
     createdAt: BigInt(event.block.timestamp),
     lastUpdatedAt: BigInt(event.block.timestamp),
   })
-})
+}
+)
 
 /**
  * @notice Handler for GovernorSet event from ModuleFactory
  * Updates GlobalRegistry with the governor address when it is set
  */
-ModuleFactory.GovernorSet.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "ModuleFactory", event: "GovernorSet" },
+  async ({ event, context }) => {
   const governorAddress = normalizeAddress(event.params.governor_)
 
   context.log.info(`[GovernorSet] Governor address set | governor=${governorAddress}`)
@@ -125,14 +134,17 @@ ModuleFactory.GovernorSet.handler(async ({ event, context }) => {
       lastUpdatedAt: BigInt(event.block.timestamp),
     })
   }
-})
+}
+)
 
 /**
  * @notice Contract registration handler for ModuleCreated event
  * Fires BEFORE regular handlers to dynamically register contracts
  * This tells Envio to start listening for events from newly created modules
  */
-ModuleFactory.ModuleCreated.contractRegister(async ({ event, context }) => {
+indexer.contractRegister(
+  { contract: "ModuleFactory", event: "ModuleCreated" },
+  async ({ event, context }) => {
   const module = event.params.module_
   const metadata = event.params.metadata_
   const title = metadata[4]
@@ -144,40 +156,42 @@ ModuleFactory.ModuleCreated.contractRegister(async ({ event, context }) => {
 
   // Register BC (bonding curve) modules for TokensBought/TokensSold event listening
   if (moduleType === 'floor') {
-    context.addFloorMarket(module as `0x${string}`)
+    context.chain.FloorMarket.add(module as `0x${string}`)
   }
 
   // Register CreditFacility modules for LoanCreated/LoanRepaid event listening
   if (moduleType === 'creditFacility') {
-    context.addCreditFacility(module as `0x${string}`)
+    context.chain.CreditFacility.add(module as `0x${string}`)
   }
 
   if (moduleType === 'presale') {
-    context.addPresale(module as `0x${string}`)
+    context.chain.Presale.add(module as `0x${string}`)
   }
 
   // Register SplitterTreasury modules for fee distribution event listening
   if (moduleType === 'feeTreasury') {
-    context.addSplitterTreasury(module as `0x${string}`)
+    context.chain.SplitterTreasury.add(module as `0x${string}`)
   }
 
   // Register Authorizer modules for role management event listening
   if (moduleType === 'authorizer') {
-    context.addAuthorizer(module as `0x${string}`)
+    context.chain.Authorizer.add(module as `0x${string}`)
   }
 
   // Register StakingManager modules for staking event listening
   if (moduleType === 'staking') {
-    context.addStakingManager(module as `0x${string}`)
+    context.chain.StakingManager.add(module as `0x${string}`)
   }
-})
+}
+)
 
 /**
  * @notice Regular event handler for ModuleCreated event
  * Populates ModuleRegistry and creates Market entity
  * for BC modules when they are first created
  */
-ModuleFactory.ModuleCreated.handler(
+indexer.onEvent(
+  { contract: "ModuleFactory", event: "ModuleCreated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const orchestrator = event.params.floor_
     const module = event.params.module_
@@ -491,7 +505,8 @@ async function upsertFactoryConfig(
   })
 }
 
-FloorFactory.FloorFactory__DeployerSet.handler(
+indexer.onEvent(
+  { contract: "FloorFactory", event: "FloorFactory__DeployerSet" },
   handlerErrorWrapper(async ({ event, context }) => {
     const factoryId = normalizeAddress(event.srcAddress)
     const deployer = normalizeAddress(event.params.deployer_)
@@ -514,7 +529,8 @@ FloorFactory.FloorFactory__DeployerSet.handler(
   })
 )
 
-FloorFactory.FloorFactory__OpenDeploymentSet.handler(
+indexer.onEvent(
+  { contract: "FloorFactory", event: "FloorFactory__OpenDeploymentSet" },
   handlerErrorWrapper(async ({ event, context }) => {
     const factoryId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)
@@ -530,7 +546,8 @@ FloorFactory.FloorFactory__OpenDeploymentSet.handler(
   })
 )
 
-ModuleFactory.ModuleFactory__DeployerSet.handler(
+indexer.onEvent(
+  { contract: "ModuleFactory", event: "ModuleFactory__DeployerSet" },
   handlerErrorWrapper(async ({ event, context }) => {
     const factoryId = normalizeAddress(event.srcAddress)
     const deployer = normalizeAddress(event.params.deployer_)
@@ -553,7 +570,8 @@ ModuleFactory.ModuleFactory__DeployerSet.handler(
   })
 )
 
-ModuleFactory.ModuleFactory__OpenDeploymentSet.handler(
+indexer.onEvent(
+  { contract: "ModuleFactory", event: "ModuleFactory__OpenDeploymentSet" },
   handlerErrorWrapper(async ({ event, context }) => {
     const factoryId = normalizeAddress(event.srcAddress)
     const timestamp = BigInt(event.block.timestamp)

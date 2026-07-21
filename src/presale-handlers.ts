@@ -1,3 +1,4 @@
+import { indexer } from "envio";
 import type { PreSaleContract_t } from '../generated/src/db/Entities.gen'
 import { Presale } from '../generated/src/Handlers.gen'
 import {
@@ -15,7 +16,8 @@ import {
 // handled exclusively by the PositionCreated handler (which has positionId).
 // Both events fire per purchase — handling both would double-count
 // totalRaisedRaw, totalParticipants, and create duplicate participation records.
-Presale.PresaleBought.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "PresaleBought" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'PresaleBought')
     if (!presaleContext) return
@@ -26,7 +28,8 @@ Presale.PresaleBought.handler(
   })
 )
 
-Presale.PositionCreated.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "PositionCreated" },
   handlerErrorWrapper(async ({ event, context }) => {
     await handleParticipation(
       context,
@@ -43,7 +46,8 @@ Presale.PositionCreated.handler(
   })
 )
 
-Presale.DirectTokensClaimed.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "DirectTokensClaimed" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'DirectTokensClaimed')
     if (!presaleContext) return
@@ -71,7 +75,8 @@ Presale.DirectTokensClaimed.handler(
   })
 )
 
-Presale.TrancheClaimed.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "TrancheClaimed" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'TrancheClaimed')
     if (!presaleContext) return
@@ -99,7 +104,8 @@ Presale.TrancheClaimed.handler(
   })
 )
 
-Presale.CapsUpdated.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "CapsUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'CapsUpdated')
     if (!presaleContext) return
@@ -125,7 +131,8 @@ Presale.CapsUpdated.handler(
   })
 )
 
-Presale.BaseCommissionUpdated.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "BaseCommissionUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'BaseCommissionUpdated')
     if (!presaleContext) return
@@ -136,7 +143,8 @@ Presale.BaseCommissionUpdated.handler(
   })
 )
 
-Presale.PriceBreakpointsSet.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "PriceBreakpointsSet" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'PriceBreakpointsSet')
     if (!presaleContext) return
@@ -148,7 +156,8 @@ Presale.PriceBreakpointsSet.handler(
   })
 )
 
-Presale.PresaleStateSet.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "PresaleStateSet" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'PresaleStateSet')
     if (!presaleContext) return
@@ -160,7 +169,8 @@ Presale.PresaleStateSet.handler(
   })
 )
 
-Presale.EndTimestampSet.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "EndTimestampSet" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'EndTimestampSet')
     if (!presaleContext) return
@@ -172,7 +182,8 @@ Presale.EndTimestampSet.handler(
   })
 )
 
-Presale.CreditFacilitySet.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "CreditFacilitySet" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'CreditFacilitySet')
     if (!presaleContext) return
@@ -183,7 +194,8 @@ Presale.CreditFacilitySet.handler(
   })
 )
 
-Presale.MerkleRootUpdated.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "MerkleRootUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'MerkleRootUpdated')
     if (!presaleContext) return
@@ -205,7 +217,8 @@ Presale.MerkleRootUpdated.handler(
   })
 )
 
-Presale.MerkleWhitelistRegistered.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "MerkleWhitelistRegistered" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(
       context,
@@ -233,7 +246,8 @@ Presale.MerkleWhitelistRegistered.handler(
   })
 )
 
-Presale.PresaleReopened.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "PresaleReopened" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'PresaleReopened')
     if (!presaleContext) return
@@ -249,7 +263,8 @@ Presale.PresaleReopened.handler(
   })
 )
 
-Presale.DecayDurationUpdated.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "DecayDurationUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'DecayDurationUpdated')
     if (!presaleContext) return
@@ -271,7 +286,8 @@ Presale.DecayDurationUpdated.handler(
   })
 )
 
-Presale.InitialMultiplierUpdated.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "InitialMultiplierUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(
       context,
@@ -297,7 +313,8 @@ Presale.InitialMultiplierUpdated.handler(
   })
 )
 
-Presale.FeeMultiplierDecayStarted.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "FeeMultiplierDecayStarted" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(
       context,
@@ -323,7 +340,8 @@ Presale.FeeMultiplierDecayStarted.handler(
   })
 )
 
-Presale.FeeMultiplierDecayReset.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "FeeMultiplierDecayReset" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'FeeMultiplierDecayReset')
     if (!presaleContext) return
@@ -343,7 +361,8 @@ Presale.FeeMultiplierDecayReset.handler(
   })
 )
 
-Presale.ModuleInitialized.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "ModuleInitialized" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'ModuleInitialized')
     if (!presaleContext) return
@@ -395,7 +414,8 @@ Presale.ModuleInitialized.handler(
   })
 )
 
-Presale.Initialized.handler(
+indexer.onEvent(
+  { contract: "Presale", event: "Initialized" },
   handlerErrorWrapper(async ({ event, context }) => {
     const presaleContext = await loadPresaleContextOrWarn(context, event, 'Initialized')
     if (!presaleContext) return

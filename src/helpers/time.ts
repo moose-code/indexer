@@ -1,4 +1,4 @@
-import type { handlerContext } from 'generated'
+import type { EvmOnEventContext } from 'envio'
 import type { GlobalStatsSnapshot_t, MarketSnapshot_t } from 'generated/src/db/Entities.gen'
 import type { CandlePeriod_t, SnapshotPeriod_t } from 'generated/src/db/Enums.gen'
 
@@ -39,7 +39,7 @@ const SNAPSHOT_PERIOD_SECONDS: Record<SnapshotPeriod_t, bigint> = {
  * even when time warps are used (e.g., anvil_setTime).
  */
 export async function updateLatestBlockTimestamp(
-  context: handlerContext,
+  context: EvmOnEventContext,
   timestamp: bigint
 ): Promise<void> {
   const globalStats = await context.GlobalStats.get(GLOBAL_STATS_ID)
@@ -75,7 +75,7 @@ export async function updateLatestBlockTimestamp(
  * Also updates the GlobalStats entity with the latest block timestamp
  */
 export async function updateGlobalStatsSnapshots(
-  context: handlerContext,
+  context: EvmOnEventContext,
   timestamp: bigint,
   metrics: {
     totalValueLockedRaw: bigint
@@ -154,7 +154,7 @@ export async function updateGlobalStatsSnapshots(
  * back to the post-trade price to preserve old behaviour.
  */
 export async function updatePriceCandles(
-  context: handlerContext,
+  context: EvmOnEventContext,
   marketId: string,
   trade: {
     newPriceRaw: bigint
@@ -241,7 +241,7 @@ export async function updatePriceCandles(
  * Note: Market entity contains both static and dynamic state fields
  */
 export async function createMarketSnapshot(
-  context: handlerContext,
+  context: EvmOnEventContext,
   marketId: string,
   market: {
     currentPriceRaw: bigint
@@ -286,7 +286,7 @@ export async function createMarketSnapshot(
  * Values are normalized to 18 decimals before accumulation.
  */
 export async function applyGlobalDebtDelta(
-  context: handlerContext,
+  context: EvmOnEventContext,
   params: {
     debtDeltaRaw: bigint
     collateralDeltaRaw: bigint

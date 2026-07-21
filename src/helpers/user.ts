@@ -1,4 +1,4 @@
-import type { handlerContext } from 'generated'
+import type { EvmOnEventContext } from 'envio'
 import type {
   Account_t,
   UserMarketPosition_t,
@@ -12,7 +12,7 @@ import { getSnapshotBucket } from './time'
  * Get or create Account entity
  */
 export async function getOrCreateAccount(
-  context: handlerContext,
+  context: EvmOnEventContext,
   address: string
 ): Promise<Account_t> {
   const normalizedAddress = normalizeAddress(address)
@@ -30,7 +30,7 @@ export async function getOrCreateAccount(
  * Get or create UserMarketPosition
  */
 export async function getOrCreateUserMarketPosition(
-  context: handlerContext,
+  context: EvmOnEventContext,
   userId: string,
   marketId: string,
   tokenDecimals: number = 18,
@@ -181,7 +181,7 @@ export function buildUpdatedUserMarketPosition(
  * query time by joining these holdings against MarketSnapshot price history.
  */
 export function commitUserMarketPosition(
-  context: handlerContext,
+  context: EvmOnEventContext,
   position: UserMarketPosition_t
 ): void {
   context.UserMarketPosition.set(position)

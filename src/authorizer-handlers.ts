@@ -1,3 +1,4 @@
+import { indexer } from "envio";
 // Authorizer event handlers for Floor Markets DeFi Platform
 // Handles role creation, permissions, and role member assignment
 // Note: AuthorizerContract entity creation is handled in factory-handlers.ts
@@ -62,7 +63,8 @@ function createMemberId(roleId: string, member: string): string {
  * @notice Handles RoleCreated event
  * Creates a new Role entity when a role is dynamically created in the authorizer
  */
-Authorizer.RoleCreated.handler(
+indexer.onEvent(
+  { contract: "Authorizer", event: "RoleCreated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const authorizerAddress = event.srcAddress
     const roleId = normalizeHexString(event.params.roleId_)
@@ -120,7 +122,8 @@ Authorizer.RoleCreated.handler(
  * @notice Handles RoleLabeled event
  * Updates the name/label of an existing role
  */
-Authorizer.RoleLabeled.handler(
+indexer.onEvent(
+  { contract: "Authorizer", event: "RoleLabeled" },
   handlerErrorWrapper(async ({ event, context }) => {
     const authorizerAddress = event.srcAddress
     const roleId = normalizeHexString(event.params.roleId_)
@@ -160,7 +163,8 @@ Authorizer.RoleLabeled.handler(
  * - A role is created (to set initial admin via _setRoleAdmin)
  * - Admin is transferred via transferAdminRole()
  */
-Authorizer.RoleAdminChanged.handler(
+indexer.onEvent(
+  { contract: "Authorizer", event: "RoleAdminChanged" },
   handlerErrorWrapper(async ({ event, context }) => {
     const authorizerAddress = event.srcAddress
     const roleId = normalizeHexString(event.params.role)
@@ -207,7 +211,8 @@ Authorizer.RoleAdminChanged.handler(
  * @notice Handles AccessPermissionAdded event
  * Creates a RolePermission entity when a function is assigned to a role
  */
-Authorizer.AccessPermissionAdded.handler(
+indexer.onEvent(
+  { contract: "Authorizer", event: "AccessPermissionAdded" },
   handlerErrorWrapper(async ({ event, context }) => {
     const authorizerAddress = event.srcAddress
     const target = event.params.target_
@@ -249,7 +254,8 @@ Authorizer.AccessPermissionAdded.handler(
  * @notice Handles AccessPermissionRemoved event
  * Deletes a RolePermission entity when a function is removed from a role
  */
-Authorizer.AccessPermissionRemoved.handler(
+indexer.onEvent(
+  { contract: "Authorizer", event: "AccessPermissionRemoved" },
   handlerErrorWrapper(async ({ event, context }) => {
     const authorizerAddress = event.srcAddress
     const target = event.params.target_
@@ -278,7 +284,8 @@ Authorizer.AccessPermissionRemoved.handler(
  * @notice Handles RoleGranted event
  * Creates a RoleMember entity when an address is granted a role
  */
-Authorizer.RoleGranted.handler(
+indexer.onEvent(
+  { contract: "Authorizer", event: "RoleGranted" },
   handlerErrorWrapper(async ({ event, context }) => {
     const authorizerAddress = event.srcAddress
     const roleId = normalizeHexString(event.params.role)
@@ -318,7 +325,8 @@ Authorizer.RoleGranted.handler(
  * @notice Handles RoleRevoked event
  * Deletes a RoleMember entity when an address is revoked from a role
  */
-Authorizer.RoleRevoked.handler(
+indexer.onEvent(
+  { contract: "Authorizer", event: "RoleRevoked" },
   handlerErrorWrapper(async ({ event, context }) => {
     const authorizerAddress = event.srcAddress
     const roleId = normalizeHexString(event.params.role)
@@ -347,7 +355,8 @@ Authorizer.RoleRevoked.handler(
  * @notice Handles RoleAdminBurned event
  * Updates Role.isAdminBurned flag when an admin role is burned (made immutable)
  */
-Authorizer.RoleAdminBurned.handler(
+indexer.onEvent(
+  { contract: "Authorizer", event: "RoleAdminBurned" },
   handlerErrorWrapper(async ({ event, context }) => {
     const authorizerAddress = event.srcAddress
     const roleId = normalizeHexString(event.params.roleId_)
@@ -385,7 +394,8 @@ Authorizer.RoleAdminBurned.handler(
  * @notice Handles ModuleInitialized event
  * Creates or updates AuthorizerContract entity when the authorizer module is initialized
  */
-Authorizer.ModuleInitialized.handler(
+indexer.onEvent(
+  { contract: "Authorizer", event: "ModuleInitialized" },
   handlerErrorWrapper(async ({ event, context }) => {
     const authorizerId = normalizeAddress(event.srcAddress)
     const floorAddress = normalizeAddress(event.params.floor)

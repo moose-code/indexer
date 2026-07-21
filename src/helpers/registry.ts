@@ -1,5 +1,5 @@
 import { createEffect, S } from 'envio'
-import type { handlerContext } from 'generated'
+import type { EvmOnEventContext } from 'envio'
 import type { ModuleAddress_t, ModuleRegistry_t } from 'generated/src/db/Entities.gen'
 import type { Abi } from 'viem'
 
@@ -114,7 +114,7 @@ export const fetchGovernorAddressEffect = wrapEffect(
  * @returns The created or updated ModuleRegistry entity
  */
 export async function getOrCreateModuleRegistry(
-  context: handlerContext,
+  context: EvmOnEventContext,
   marketId: string,
   moduleType: string,
   module: string,
@@ -177,7 +177,7 @@ export async function getOrCreateModuleRegistry(
 }
 
 async function upsertModuleAddress(
-  context: handlerContext,
+  context: EvmOnEventContext,
   moduleAddress: string,
   marketId: string,
   moduleType: string,
@@ -200,7 +200,7 @@ async function upsertModuleAddress(
 }
 
 export async function getMarketIdForModule(
-  context: handlerContext,
+  context: EvmOnEventContext,
   moduleAddress: string
 ): Promise<string | null> {
   const normalizedModule = normalizeAddress(moduleAddress)

@@ -1,4 +1,4 @@
-import type { handlerContext } from 'generated'
+import type { EvmOnEventContext } from 'envio'
 import type { Market_t, PreSaleContract_t, Token_t } from 'generated/src/db/Entities.gen'
 import { decodeAbiParameters } from 'viem'
 
@@ -35,7 +35,7 @@ type ParticipationArgs = {
  * Returns null if the presale entity has not been registered yet.
  */
 export async function resolvePresaleContext(
-  context: handlerContext,
+  context: EvmOnEventContext,
   params: { presaleAddress: string; chainId: number; timestamp: bigint }
 ): Promise<PresaleContext | null> {
   const normalizedAddress = normalizeAddress(params.presaleAddress)
@@ -75,7 +75,7 @@ export async function resolvePresaleContext(
 }
 
 export async function loadPresaleContextOrWarn(
-  context: handlerContext,
+  context: EvmOnEventContext,
   event: { srcAddress: string; chainId: number; block: { timestamp: number } },
   handlerName: string
 ): Promise<PresaleContext | null> {
@@ -109,7 +109,7 @@ export function applyPresalePatch(
 }
 
 export async function handleParticipation(
-  context: handlerContext,
+  context: EvmOnEventContext,
   event: {
     transaction: { hash: string }
     logIndex: number

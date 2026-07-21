@@ -1,3 +1,4 @@
+import { indexer } from "envio";
 import { SplitterTreasury } from '../generated/src/Handlers.gen'
 import {
   buildFeeSplitterPayment,
@@ -10,7 +11,8 @@ import {
   normalizeAddress,
 } from './helpers'
 
-SplitterTreasury.FloorFeePaid.handler(
+indexer.onEvent(
+  { contract: "SplitterTreasury", event: "FloorFeePaid" },
   handlerErrorWrapper(async ({ event, context }) => {
     const marketId = await getMarketIdForModule(context, normalizeAddress(event.srcAddress))
     if (!marketId) {
@@ -73,7 +75,8 @@ SplitterTreasury.FloorFeePaid.handler(
   })
 )
 
-SplitterTreasury.RecipientPayment.handler(
+indexer.onEvent(
+  { contract: "SplitterTreasury", event: "RecipientPayment" },
   handlerErrorWrapper(async ({ event, context }) => {
     const marketId = await getMarketIdForModule(context, normalizeAddress(event.srcAddress))
     if (!marketId) {
@@ -139,7 +142,8 @@ SplitterTreasury.RecipientPayment.handler(
   })
 )
 
-SplitterTreasury.FloorFeePercentageUpdated.handler(
+indexer.onEvent(
+  { contract: "SplitterTreasury", event: "FloorFeePercentageUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const marketId = await getMarketIdForModule(context, normalizeAddress(event.srcAddress))
     if (!marketId) {
@@ -155,7 +159,8 @@ SplitterTreasury.FloorFeePercentageUpdated.handler(
   })
 )
 
-SplitterTreasury.FloorFeeTreasuryUpdated.handler(
+indexer.onEvent(
+  { contract: "SplitterTreasury", event: "FloorFeeTreasuryUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const marketId = await getMarketIdForModule(context, normalizeAddress(event.srcAddress))
     if (!marketId) {
@@ -171,7 +176,8 @@ SplitterTreasury.FloorFeeTreasuryUpdated.handler(
   })
 )
 
-SplitterTreasury.RecipientAdded.handler(
+indexer.onEvent(
+  { contract: "SplitterTreasury", event: "RecipientAdded" },
   handlerErrorWrapper(async ({ event, context }) => {
     const marketId = await getMarketIdForModule(context, normalizeAddress(event.srcAddress))
     if (!marketId) {
@@ -187,7 +193,8 @@ SplitterTreasury.RecipientAdded.handler(
   })
 )
 
-SplitterTreasury.RecipientsCleared.handler(
+indexer.onEvent(
+  { contract: "SplitterTreasury", event: "RecipientsCleared" },
   handlerErrorWrapper(async ({ event, context }) => {
     const marketId = await getMarketIdForModule(context, normalizeAddress(event.srcAddress))
     if (!marketId) {
@@ -201,7 +208,8 @@ SplitterTreasury.RecipientsCleared.handler(
   })
 )
 
-SplitterTreasury.FloorRaiseUpdated.handler(
+indexer.onEvent(
+  { contract: "SplitterTreasury", event: "FloorRaiseUpdated" },
   handlerErrorWrapper(async ({ event, context }) => {
     const treasuryId = normalizeAddress(event.srcAddress)
     const marketId = await getMarketIdForModule(context, treasuryId)
@@ -238,7 +246,8 @@ SplitterTreasury.FloorRaiseUpdated.handler(
   })
 )
 
-SplitterTreasury.FloorRaisePayment.handler(
+indexer.onEvent(
+  { contract: "SplitterTreasury", event: "FloorRaisePayment" },
   handlerErrorWrapper(async ({ event, context }) => {
     const treasuryId = normalizeAddress(event.srcAddress)
     const marketId = await getMarketIdForModule(context, treasuryId)
@@ -291,7 +300,8 @@ SplitterTreasury.FloorRaisePayment.handler(
   })
 )
 
-SplitterTreasury.Treasury_FundsReceived.handler(
+indexer.onEvent(
+  { contract: "SplitterTreasury", event: "Treasury_FundsReceived" },
   handlerErrorWrapper(async ({ event, context }) => {
     const marketId = await getMarketIdForModule(context, normalizeAddress(event.srcAddress))
     if (!marketId) {
